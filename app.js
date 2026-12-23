@@ -358,7 +358,37 @@ function drawTable(table, rows) {
 function tableRowsHtml(rows, keys) {
   return rows.map((row) => `<tr>${keys.map((key) => `<td>${escapeHtml(displayCell(row[key]))}</td>`).join("")}</tr>`).join("");
 }
+async function handleForgotPassword() {
+  const email = $("#loginEmail").value.trim();
+  const message = $("#loginMessage");
 
+  if (!email) {
+    setMessage(message, "Marka hore geli email-kaaga.");
+    $("#loginEmail").focus();
+    return;
+  }
+
+  const button = $("#forgotPasswordButton");
+  setBusy(button, true, "Email-ka waa la dirayaa...");
+
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://abdiweli-ctrl26.github.io/intifaac-school-management/",
+    });
+
+    if (error) throw error;
+
+    setMessage(
+      message,
+      "Haddii email-ku sax yahay, fariinta password-ka waxay kuugu imaan doontaa email-kaaga.",
+      true
+    );
+  } catch (error) {
+    setMessage(message, error.message || "Email-ka lama diri karin.");
+  } finally {
+    setBusy(button, false);
+  }
+}
 async function handleLogin(event) {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button[type=submit]");
