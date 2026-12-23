@@ -128,6 +128,34 @@ async function bootSupabase() {
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   });
+  supabase.auth.onAuthStateChange((event) => {
+  if (event !== "PASSWORD_RECOVERY") return;
+
+  setTimeout(async () => {
+    const newPassword = prompt("Geli password cusub:");
+
+    if (!newPassword) return;
+
+    if (newPassword.length < 8) {
+      alert("Password-ku waa inuu ka koobnaadaa ugu yaraan 8 xaraf.");
+      return;
+    }
+
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword,
+    });
+
+    if (error) {
+      alert("Password-ka lama beddelin: " + error.message);
+      return;
+    }
+
+    alert("Password-ka si guul leh ayaa loo beddelay. Hadda ku gal password-ka cusub.");
+
+    await supabase.auth.signOut();
+    window.location.replace(window.location.pathname);
+  }, 0);
+});
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
   if (data.session?.user) await openApplication(data.session.user);
