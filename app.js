@@ -359,6 +359,7 @@ function tableRowsHtml(rows, keys) {
   return rows.map((row) => `<tr>${keys.map((key) => `<td>${escapeHtml(displayCell(row[key]))}</td>`).join("")}</tr>`).join("");
 }
 async function handleForgotPassword() {
+  alert("Badhanka Forgot Password wuu shaqaynayaa!");
   const email = $("#loginEmail").value.trim();
   const message = $("#loginMessage");
 
