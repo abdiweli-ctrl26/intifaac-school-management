@@ -431,6 +431,7 @@ async function logout() {
 }
 
 $("#loginForm").addEventListener("submit", handleLogin);
+$("#forgotPasswordButton").addEventListener("click", handleForgotPassword);
 $("#logoutButton").addEventListener("click", logout);
 $("#schoolSelect").addEventListener("change", handleSchoolChange);
 $("#menuToggle").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
