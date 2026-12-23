@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#12304a" />
+  <title>INTIFAAC | School Management</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-shell">
+    <section class="login-card">
+      <div class="brand-mark">I</div>
+      <p class="eyebrow">INTIFAAC SCHOOLS</p>
+      <h1>School Management System</h1>
+      <p class="muted">Gal nidaamka maamulka dugsiga adigoo adeegsanaya email-kaaga iyo password-kaaga.</p>
+      <form id="loginForm" class="stack">
+        <label>Email<input id="loginEmail" type="email" autocomplete="username" required placeholder="name@example.com" /></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password" /></label>
+        <button class="btn primary full" type="submit">Gal nidaamka</button>
+      </form>
+      <div id="loginMessage" class="message" role="status"></div>
+      <p class="login-foot">Aqoon baa mustaqbal lagu dhisaa</p>
+    </section>
+  </div>
+
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark small">I</div>
+        <div><strong>INTIFAAC</strong><span>School Management</span></div>
+      </div>
+      <div class="side-school-label">DUGSIGA SHAQAYNAYA</div>
+      <select id="schoolSelect" class="school-select" aria-label="Dooro dugsi"></select>
+      <nav id="mainNav" class="main-nav" aria-label="Qaybaha nidaamka"></nav>
+      <div class="sidebar-bottom">
+        <div id="userBadge" class="user-badge"></div>
+        <button id="logoutButton" class="btn ghost full" type="button">Ka bax</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Fur menu">☰</button>
+        <div><p class="eyebrow">MAAMULKA DUGSIGA</p><h2 id="pageTitle">Dashboard</h2></div>
+        <div id="topSchoolName" class="top-school-name"></div>
+      </header>
+      <section id="content" class="content-area" aria-live="polite"></section>
+      <footer class="app-footer">INTIFAAC School Management System <span>•</span> Aqoon baa mustaqbal lagu dhisaa</footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
