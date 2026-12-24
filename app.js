@@ -197,12 +197,60 @@ async function loadAccount(user) {
   updateSchoolHeader();
 }
 
-async function openApplication(user) {
-  await loadAccount(user);
-  loginScreen.classList.add("hidden");
-  appScreen.classList.remove("hidden");
-  renderNav();
-  await renderDashboard();
+async function handleLogin(event) {
+  event.preventDefault();
+
+  const button = event.currentTarget.querySelector(
+    'button[type="submit"]'
+  );
+
+  const message = $("#loginMessage");
+
+  setMessage(message, "");
+  setBusy(button, true, "Waa la gelayaa...");
+
+  try {
+    const email = $("#loginEmail").value.trim();
+    const password = $("#loginPassword").value;
+
+    console.log("LOGIN STARTED");
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    console.log("LOGIN AUTH SUCCESS:", data.user.id);
+
+    try {
+      await openApplication(data.user);
+
+      console.log("APPLICATION OPENED");
+
+    } catch (appError) {
+      console.error("APPLICATION ERROR:", appError);
+
+      setMessage(
+        message,
+        appError.message || "Dashboard-ku ma furmin."
+      );
+    }
+
+  } catch (error) {
+    console.error("LOGIN ERROR:", error);
+
+    setMessage(
+      message,
+      error.message || "Login-ku ma suurtagelin."
+    );
+
+  } finally {
+    setBusy(button, false);
+  }
 }
 
 function navigate(page) {
@@ -401,6 +449,7 @@ async function handleLogin(event) {
     const password = $("#loginPassword").value;
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
+    console.log("LOGIN AUTH SUCCESS:", data.user.id);
     await openApplication(data.user);
   } catch (error) {
     setMessage(message, error.message || "Login-ku ma suurtagelin.");
