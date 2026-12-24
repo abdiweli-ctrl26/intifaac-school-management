@@ -196,7 +196,17 @@ async function loadAccount(user) {
   }
   updateSchoolHeader();
 }
+async function openApplication(user) {
+  await loadAccount(user);
 
+  loginScreen.classList.add("hidden");
+  appScreen.classList.remove("hidden");
+
+  renderNav();
+  await renderDashboard();
+
+  console.log("APPLICATION READY");
+}
 async function handleLogin(event) {
   event.preventDefault();
 
@@ -436,25 +446,6 @@ async function handleForgotPassword() {
     );
   } catch (error) {
     setMessage(message, error.message || "Email-ka lama diri karin.");
-  } finally {
-    setBusy(button, false);
-  }
-}
-async function handleLogin(event) {
-  event.preventDefault();
-  const button = event.currentTarget.querySelector("button[type=submit]");
-  const message = $("#loginMessage");
-  setMessage(message, "");
-  setBusy(button, true, "Waa la gelayaa...");
-  try {
-    const email = $("#loginEmail").value.trim();
-    const password = $("#loginPassword").value;
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw error;
-    console.log("LOGIN AUTH SUCCESS:", data.user.id);
-    await openApplication(data.user);
-  } catch (error) {
-    setMessage(message, error.message || "Login-ku ma suurtagelin.");
   } finally {
     setBusy(button, false);
   }
