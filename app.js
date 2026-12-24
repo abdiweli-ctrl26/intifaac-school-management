@@ -214,7 +214,9 @@ async function handleLogin(event) {
     const password = $("#loginPassword").value;
 
     console.log("LOGIN STARTED");
-
+    console.log("SUPABASE CLIENT:", supabase);
+console.log("LOGIN EMAIL:", email);
+console.log("LOGIN BUTTON CLICKED");
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
